@@ -92,7 +92,13 @@ class RadarPainter extends CustomPainter {
         endAngle: math.pi / 2,
       ).createShader(Rect.fromCircle(center: Offset(size.width / 2, size.height / 2), radius: size.width / 2));
 
-    canvas.drawArc(Rect.fromCircle(center: Offset(size.width / 2, size.height / 2), radius: size.width / 2), 0, math.pi / 2, true, paint);
+    canvas.drawArc(
+      Rect.fromCircle(center: Offset(size.width / 2, size.height / 2), radius: size.width / 2),
+      0,
+      math.pi / 2,
+      true,
+      paint,
+    );
   }
 
   @override
@@ -124,7 +130,13 @@ class _ScanScreenState extends State<ScanScreen> {
     _scanResultsSubscription = FlutterBluePlus.scanResults.listen(
       (results) {
         // Filter results to only show devices advertising our target service UUID
-        _scanResults = results.where((r) => r.advertisementData.serviceUuids.map((e) => e.str.toLowerCase()).contains(planesignMasterUUID.toLowerCase())).toList();
+        _scanResults = results
+            .where(
+              (r) => r.advertisementData.serviceUuids
+                  .map((e) => e.str.toLowerCase())
+                  .contains(planesignMasterUUID.toLowerCase()),
+            )
+            .toList();
 
         if (mounted) {
           setState(() {});
@@ -173,7 +185,11 @@ class _ScanScreenState extends State<ScanScreen> {
       _scanResults = [];
       setState(() {});
 
-      await FlutterBluePlus.startScan(withServices: [Guid(planesignMasterUUID)], timeout: const Duration(seconds: 15), androidUsesFineLocation: false);
+      await FlutterBluePlus.startScan(
+        withServices: [Guid(planesignMasterUUID)],
+        timeout: const Duration(seconds: 15),
+        androidUsesFineLocation: false,
+      );
     } catch (e) {
       Snackbar.show(ABC.b, prettyException("Start Scan Error:", e), success: false);
       print(e);
@@ -286,7 +302,14 @@ class _ScanScreenState extends State<ScanScreen> {
 
   List<Widget> _buildScanResultTiles(BuildContext context) {
     return _scanResults
-        .map((r) => ScanResultTile(result: r, onTap: () => onConnectPressed(r.device), onIdentify: () => onIdentifyPressed(r.device), isIdentifying: _identifyingDevices.contains(r.device.remoteId)))
+        .map(
+          (r) => ScanResultTile(
+            result: r,
+            onTap: () => onConnectPressed(r.device),
+            onIdentify: () => onIdentifyPressed(r.device),
+            isIdentifying: _identifyingDevices.contains(r.device.remoteId),
+          ),
+        )
         .toList();
   }
 

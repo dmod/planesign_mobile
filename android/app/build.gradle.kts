@@ -18,8 +18,8 @@ val isReleaseBuild = gradle.startParameter.taskNames.any { it.contains("release"
 
 android {
     namespace = "com.dmod.planesign_mobile"
-    compileSdk = 36
-    ndkVersion = "28.2.13676358"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -29,7 +29,7 @@ android {
     defaultConfig {
         applicationId = "com.dmod.planesign_mobile"
         minSdk = flutter.minSdkVersion
-        targetSdk = 36
+        targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

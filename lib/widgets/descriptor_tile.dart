@@ -73,27 +73,15 @@ class _DescriptorTileState extends State<DescriptorTile> {
   }
 
   Widget buildReadButton(BuildContext context) {
-    return TextButton(
-      onPressed: onReadPressed,
-      child: Text("Read"),
-    );
+    return TextButton(onPressed: onReadPressed, child: Text("Read"));
   }
 
   Widget buildWriteButton(BuildContext context) {
-    return TextButton(
-      onPressed: onWritePressed,
-      child: Text("Write"),
-    );
+    return TextButton(onPressed: onWritePressed, child: Text("Write"));
   }
 
   Widget buildButtonRow(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        buildReadButton(context),
-        buildWriteButton(context),
-      ],
-    );
+    return Row(mainAxisSize: MainAxisSize.min, children: <Widget>[buildReadButton(context), buildWriteButton(context)]);
   }
 
   @override
@@ -102,11 +90,7 @@ class _DescriptorTileState extends State<DescriptorTile> {
       title: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          const Text('Descriptor'),
-          buildUuid(context),
-          buildValue(context),
-        ],
+        children: <Widget>[const Text('Descriptor'), buildUuid(context), buildValue(context)],
       ),
       subtitle: buildButtonRow(context),
     );

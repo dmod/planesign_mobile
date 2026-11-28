@@ -124,11 +124,7 @@ class _NewStreamWithInitialValueTransformer<T> extends StreamTransformerBase<T, 
 
       // listen to the original stream, if needed
       if (listenerCount == 0) {
-        subscription = stream.listen(
-          onData,
-          onError: onError,
-          onDone: onDone,
-        );
+        subscription = stream.listen(onData, onError: onError, onDone: onDone);
       }
 
       // count listeners of the new stream
@@ -172,17 +168,9 @@ class _NewStreamWithInitialValueTransformer<T> extends StreamTransformerBase<T, 
 
     // create a new stream controller
     if (broadcast) {
-      controller = StreamController<T>.broadcast(
-        onListen: onListen,
-        onCancel: onCancel,
-      );
+      controller = StreamController<T>.broadcast(onListen: onListen, onCancel: onCancel);
     } else {
-      controller = StreamController<T>(
-        onListen: onListen,
-        onPause: onPause,
-        onResume: onResume,
-        onCancel: onCancel,
-      );
+      controller = StreamController<T>(onListen: onListen, onPause: onPause, onResume: onResume, onCancel: onCancel);
     }
 
     return controller.stream;

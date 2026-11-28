@@ -8,12 +8,7 @@ class SystemDeviceTile extends StatefulWidget {
   final VoidCallback onOpen;
   final VoidCallback onConnect;
 
-  const SystemDeviceTile({
-    required this.device,
-    required this.onOpen,
-    required this.onConnect,
-    super.key,
-  });
+  const SystemDeviceTile({required this.device, required this.onOpen, required this.onConnect, super.key});
 
   @override
   State<SystemDeviceTile> createState() => _SystemDeviceTileState();

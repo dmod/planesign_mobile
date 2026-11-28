@@ -46,11 +46,7 @@ class _FlutterBlueAppState extends State<FlutterBlueApp> {
         ? const ScanScreen()
         : BluetoothOffScreen(adapterState: _adapterState);
 
-    return MaterialApp(
-      color: Colors.lightBlue,
-      home: screen,
-      navigatorObservers: [BluetoothAdapterStateObserver()],
-    );
+    return MaterialApp(color: Colors.lightBlue, home: screen, navigatorObservers: [BluetoothAdapterStateObserver()]);
   }
 }
 

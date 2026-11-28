@@ -67,14 +67,8 @@ class _ScanResultTileState extends State<ScanResultTile> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(
-            widget.result.device.platformName,
-            overflow: TextOverflow.ellipsis,
-          ),
-          Text(
-            widget.result.device.remoteId.toString(),
-            style: Theme.of(context).textTheme.bodySmall,
-          )
+          Text(widget.result.device.platformName, overflow: TextOverflow.ellipsis),
+          Text(widget.result.device.remoteId.toString(), style: Theme.of(context).textTheme.bodySmall),
         ],
       );
     } else {
@@ -84,10 +78,7 @@ class _ScanResultTileState extends State<ScanResultTile> {
 
   Widget _buildConnectButton(BuildContext context) {
     return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-      ),
+      style: ElevatedButton.styleFrom(backgroundColor: Colors.black, foregroundColor: Colors.white),
       onPressed: (widget.result.advertisementData.connectable) ? widget.onTap : null,
       child: isConnected ? const Text('OPEN') : const Text('CONNECT'),
     );
@@ -116,9 +107,7 @@ class _ScanResultTileState extends State<ScanResultTile> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(title, style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(
-            width: 12.0,
-          ),
+          const SizedBox(width: 12.0),
           Expanded(
             child: Text(
               value,
@@ -139,10 +128,7 @@ class _ScanResultTileState extends State<ScanResultTile> {
       leading: Text(widget.result.rssi.toString()),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          if (widget.onIdentify != null) _buildIdentifyButton(context),
-          _buildConnectButton(context),
-        ],
+        children: <Widget>[if (widget.onIdentify != null) _buildIdentifyButton(context), _buildConnectButton(context)],
       ),
       children: <Widget>[
         if (adv.advName.isNotEmpty) _buildAdvRow(context, 'Name', adv.advName),

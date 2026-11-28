@@ -97,37 +97,40 @@ class _CharacteristicTileState extends State<CharacteristicTile> {
 
   Widget buildReadButton(BuildContext context) {
     return TextButton(
-        child: Text("Read"),
-        onPressed: () async {
-          await onReadPressed();
-          if (mounted) {
-            setState(() {});
-          }
-        });
+      child: Text("Read"),
+      onPressed: () async {
+        await onReadPressed();
+        if (mounted) {
+          setState(() {});
+        }
+      },
+    );
   }
 
   Widget buildWriteButton(BuildContext context) {
     bool withoutResp = widget.characteristic.properties.writeWithoutResponse;
     return TextButton(
-        child: Text(withoutResp ? "WriteNoResp" : "Write"),
-        onPressed: () async {
-          await onWritePressed();
-          if (mounted) {
-            setState(() {});
-          }
-        });
+      child: Text(withoutResp ? "WriteNoResp" : "Write"),
+      onPressed: () async {
+        await onWritePressed();
+        if (mounted) {
+          setState(() {});
+        }
+      },
+    );
   }
 
   Widget buildSubscribeButton(BuildContext context) {
     bool isNotifying = widget.characteristic.isNotifying;
     return TextButton(
-        child: Text(isNotifying ? "Unsubscribe" : "Subscribe"),
-        onPressed: () async {
-          await onSubscribePressed();
-          if (mounted) {
-            setState(() {});
-          }
-        });
+      child: Text(isNotifying ? "Unsubscribe" : "Subscribe"),
+      onPressed: () async {
+        await onSubscribePressed();
+        if (mounted) {
+          setState(() {});
+        }
+      },
+    );
   }
 
   Widget buildButtonRow(BuildContext context) {
@@ -152,11 +155,7 @@ class _CharacteristicTileState extends State<CharacteristicTile> {
         title: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            const Text('Characteristic'),
-            buildUuid(context),
-            buildValue(context),
-          ],
+          children: <Widget>[const Text('Characteristic'), buildUuid(context), buildValue(context)],
         ),
         subtitle: buildButtonRow(context),
         contentPadding: const EdgeInsets.all(0.0),

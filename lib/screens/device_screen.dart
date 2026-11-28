@@ -113,7 +113,11 @@ class _DeviceScreenState extends State<DeviceScreen> {
         if (_autoReconnect && _reconnectAttempts < _maxReconnectAttempts) {
           _scheduleReconnect();
         } else if (_reconnectAttempts >= _maxReconnectAttempts) {
-          Snackbar.show(ABC.c, "Max reconnection attempts ($_maxReconnectAttempts) reached. Please manually reconnect.", success: false);
+          Snackbar.show(
+            ABC.c,
+            "Max reconnection attempts ($_maxReconnectAttempts) reached. Please manually reconnect.",
+            success: false,
+          );
         }
       }
       if (mounted) {
@@ -163,7 +167,11 @@ class _DeviceScreenState extends State<DeviceScreen> {
       if (key == systemUpdateLogCharUUID && _updateLogScrollController.hasClients) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (_updateLogScrollController.hasClients) {
-            _updateLogScrollController.animateTo(_updateLogScrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 100), curve: Curves.easeOut);
+            _updateLogScrollController.animateTo(
+              _updateLogScrollController.position.maxScrollExtent,
+              duration: const Duration(milliseconds: 100),
+              curve: Curves.easeOut,
+            );
           }
         });
       }
@@ -341,7 +349,9 @@ class _DeviceScreenState extends State<DeviceScreen> {
                 IconButton(
                   tooltip: 'Refresh container status',
                   onPressed: _isDockerBusy ? null : _refreshDockerStatus,
-                  icon: _isDockerBusy ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.refresh),
+                  icon: _isDockerBusy
+                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.refresh),
                 ),
               ],
             ),
@@ -369,13 +379,17 @@ class _DeviceScreenState extends State<DeviceScreen> {
                 ),
                 TextButton.icon(
                   onPressed: _isUpdateCheckBusy ? null : _checkForUpdate,
-                  icon: _isUpdateCheckBusy ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.search, size: 18),
+                  icon: _isUpdateCheckBusy
+                      ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.search, size: 18),
                   label: const Text('Check', style: TextStyle(fontSize: 12)),
                 ),
                 const SizedBox(width: 4),
                 TextButton.icon(
                   onPressed: (_isUpdating || _isDockerBusy) ? null : _triggerSystemUpdate,
-                  icon: _isUpdating ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.system_update, size: 18),
+                  icon: _isUpdating
+                      ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.system_update, size: 18),
                   label: Text(_isUpdating ? 'Updating…' : 'Update', style: const TextStyle(fontSize: 12)),
                   style: TextButton.styleFrom(foregroundColor: Colors.indigo),
                 ),
@@ -384,18 +398,29 @@ class _DeviceScreenState extends State<DeviceScreen> {
             if (updateDisplay.localDigest.isNotEmpty || updateDisplay.remoteDigest.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.only(left: 28),
-                child: Text('Local: ${updateDisplay.localDigest}  Remote: ${updateDisplay.remoteDigest}', style: TextStyle(fontSize: 11, color: Colors.grey[600])),
+                child: Text(
+                  'Local: ${updateDisplay.localDigest}  Remote: ${updateDisplay.remoteDigest}',
+                  style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+                ),
               ),
             ],
             const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton.icon(onPressed: (_isDockerBusy || running) ? null : () => _sendDockerCommand('start'), icon: const Icon(Icons.play_arrow), label: const Text('Start')),
+                  child: ElevatedButton.icon(
+                    onPressed: (_isDockerBusy || running) ? null : () => _sendDockerCommand('start'),
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('Start'),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: ElevatedButton.icon(onPressed: (_isDockerBusy || !running) ? null : () => _sendDockerCommand('stop'), icon: const Icon(Icons.stop), label: const Text('Stop')),
+                  child: ElevatedButton.icon(
+                    onPressed: (_isDockerBusy || !running) ? null : () => _sendDockerCommand('stop'),
+                    icon: const Icon(Icons.stop),
+                    label: const Text('Stop'),
+                  ),
                 ),
               ],
             ),
@@ -443,7 +468,12 @@ class _DeviceScreenState extends State<DeviceScreen> {
                           width: double.infinity,
                           child: SelectableText(
                             _updateLog.isEmpty ? 'Waiting for output...' : _updateLog,
-                            style: const TextStyle(fontFamily: 'monospace', fontSize: 11, color: Colors.greenAccent, height: 1.3),
+                            style: const TextStyle(
+                              fontFamily: 'monospace',
+                              fontSize: 11,
+                              color: Colors.greenAccent,
+                              height: 1.3,
+                            ),
                           ),
                         ),
                       ),
@@ -679,7 +709,9 @@ class _DeviceScreenState extends State<DeviceScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Reboot device?'),
-        content: const Text('This will restart the PlaneSign device. You may need to reconnect after it comes back online.'),
+        content: const Text(
+          'This will restart the PlaneSign device. You may need to reconnect after it comes back online.',
+        ),
         actions: [
           TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
           ElevatedButton(
@@ -810,7 +842,11 @@ class _DeviceScreenState extends State<DeviceScreen> {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          gradient: LinearGradient(colors: [wifiColor.withValues(alpha: 0.1), wifiColor.withValues(alpha: 0.05)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          gradient: LinearGradient(
+            colors: [wifiColor.withValues(alpha: 0.1), wifiColor.withValues(alpha: 0.05)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -820,7 +856,10 @@ class _DeviceScreenState extends State<DeviceScreen> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(color: wifiColor.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
+                    decoration: BoxDecoration(
+                      color: wifiColor.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                     child: Icon(wifiIcon, size: 32, color: wifiColor),
                   ),
                   const SizedBox(width: 12),
@@ -872,7 +911,11 @@ class _DeviceScreenState extends State<DeviceScreen> {
                   const SizedBox(width: 12),
                   Text(
                     isConnected ? '$signalText ($signalStrength%)' : 'Not connected',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isConnected ? wifiColor : Colors.grey[700]),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: isConnected ? wifiColor : Colors.grey[700],
+                    ),
                   ),
                 ],
               ),
@@ -887,7 +930,8 @@ class _DeviceScreenState extends State<DeviceScreen> {
     try {
       for (var service in _services) {
         for (var characteristic in service.characteristics) {
-          if (characteristic.uuid.str128.toLowerCase() == wifiScanCharUUID.toLowerCase() || characteristic.uuid.str.toLowerCase() == wifiScanCharUUID.toLowerCase()) {
+          if (characteristic.uuid.str128.toLowerCase() == wifiScanCharUUID.toLowerCase() ||
+              characteristic.uuid.str.toLowerCase() == wifiScanCharUUID.toLowerCase()) {
             final value = await characteristic.read();
             final decoded = utf8.decode(value, allowMalformed: true).trim();
 
@@ -897,7 +941,11 @@ class _DeviceScreenState extends State<DeviceScreen> {
               if (line.trim().isEmpty) continue;
               final parts = line.split('|');
               if (parts.isNotEmpty && parts[0].isNotEmpty) {
-                networks.add({'ssid': parts[0].trim(), 'signal': parts.length > 1 ? parts[1].trim() : '0', 'encrypted': parts.length > 2 ? parts[2].trim() : 'no'});
+                networks.add({
+                  'ssid': parts[0].trim(),
+                  'signal': parts.length > 1 ? parts[1].trim() : '0',
+                  'encrypted': parts.length > 2 ? parts[2].trim() : 'no',
+                });
               }
             }
             return networks;
@@ -916,7 +964,8 @@ class _DeviceScreenState extends State<DeviceScreen> {
       BluetoothCharacteristic? wifiCh;
       for (var service in _services) {
         for (var characteristic in service.characteristics) {
-          if (characteristic.uuid.str128.toLowerCase() == wifiConfigCharUUID.toLowerCase() || characteristic.uuid.str.toLowerCase() == wifiConfigCharUUID.toLowerCase()) {
+          if (characteristic.uuid.str128.toLowerCase() == wifiConfigCharUUID.toLowerCase() ||
+              characteristic.uuid.str.toLowerCase() == wifiConfigCharUUID.toLowerCase()) {
             wifiCh = characteristic;
             break;
           }
@@ -943,7 +992,9 @@ class _DeviceScreenState extends State<DeviceScreen> {
       }
 
       Future<void> doWrite(bool withoutResponse) async {
-        debugPrint('[WiFi] Writing config to ${wifiCh!.uuid} (ssid="$ssid", bytes=${bytes.length}, withoutResponse=$withoutResponse)');
+        debugPrint(
+          '[WiFi] Writing config to ${wifiCh!.uuid} (ssid="$ssid", bytes=${bytes.length}, withoutResponse=$withoutResponse)',
+        );
         await wifiCh.write(bytes, withoutResponse: withoutResponse, allowLongWrite: true);
       }
 
@@ -1032,8 +1083,13 @@ class _DeviceScreenState extends State<DeviceScreen> {
           child: Column(
             children: <Widget>[
               ListTile(
-                title: Text('Status: ${_connectionState.toString().split('.')[1]}', style: TextStyle(fontWeight: FontWeight.bold)),
-                subtitle: _reconnectAttempts > 0 ? Text('Reconnection attempts: $_reconnectAttempts/$_maxReconnectAttempts') : null,
+                title: Text(
+                  'Status: ${_connectionState.toString().split('.')[1]}',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: _reconnectAttempts > 0
+                    ? Text('Reconnection attempts: $_reconnectAttempts/$_maxReconnectAttempts')
+                    : null,
                 trailing: IconButton(
                   tooltip: 'Refresh / Reconnect',
                   icon: const Icon(Icons.sync),
@@ -1069,7 +1125,13 @@ class _DeviceScreenState extends State<DeviceScreen> {
                     ),
                   ),
                 ),
-              if (_connectionState == BluetoothConnectionState.connected) ...[buildDockerContainerCard(), buildWifiStatusCard(), buildInfoCard(), buildOpenBrowserCard(), buildRebootButton()],
+              if (_connectionState == BluetoothConnectionState.connected) ...[
+                buildDockerContainerCard(),
+                buildWifiStatusCard(),
+                buildInfoCard(),
+                buildOpenBrowserCard(),
+                buildRebootButton(),
+              ],
               const SizedBox(height: 32), // Ensure scroll area even if few widgets
             ],
           ),
@@ -1150,9 +1212,16 @@ class _WifiConfigDialogState extends State<_WifiConfigDialog> {
         // The peripheral acknowledges the write and then joins in the background, so this
         // only confirms delivery. The Wi-Fi status card reports the actual result.
         Navigator.of(context).pop();
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Connecting to $_selectedSsid… check the WiFi status card'), backgroundColor: Colors.blue));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Connecting to $_selectedSsid… check the WiFi status card'),
+            backgroundColor: Colors.blue,
+          ),
+        );
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Failed to send WiFi credentials'), backgroundColor: Colors.red));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Failed to send WiFi credentials'), backgroundColor: Colors.red));
       }
     }
   }
@@ -1210,7 +1279,9 @@ class _WifiConfigDialogState extends State<_WifiConfigDialog> {
                     return ListTile(
                       leading: Icon(_getSignalIcon(signal), color: _getSignalColor(signal)),
                       title: Text(ssid, style: TextStyle(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal)),
-                      subtitle: Text('${signal.contains('dBm') ? signal : '$signal dBm'} • ${encrypted ? 'Secured' : 'Open'}'),
+                      subtitle: Text(
+                        '${signal.contains('dBm') ? signal : '$signal dBm'} • ${encrypted ? 'Secured' : 'Open'}',
+                      ),
                       trailing: encrypted ? const Icon(Icons.lock, size: 16) : const Icon(Icons.lock_open, size: 16),
                       selected: isSelected,
                       selectedTileColor: Colors.blue.withValues(alpha: 0.1),
@@ -1254,7 +1325,9 @@ class _WifiConfigDialogState extends State<_WifiConfigDialog> {
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
         ElevatedButton(
           onPressed: _selectedSsid != null && !_isConfiguring ? _configure : null,
-          child: _isConfiguring ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Text('Connect'),
+          child: _isConfiguring
+              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+              : const Text('Connect'),
         ),
       ],
     );

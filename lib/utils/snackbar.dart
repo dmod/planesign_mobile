@@ -2,11 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
-enum ABC {
-  a,
-  b,
-  c,
-}
+enum ABC { a, b, c }
 
 class Snackbar {
   static final snackBarKeyA = GlobalKey<ScaffoldMessengerState>();

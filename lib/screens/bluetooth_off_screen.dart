@@ -11,11 +11,7 @@ class BluetoothOffScreen extends StatelessWidget {
   final BluetoothAdapterState? adapterState;
 
   Widget buildBluetoothOffIcon(BuildContext context) {
-    return const Icon(
-      Icons.bluetooth_disabled,
-      size: 200.0,
-      color: Colors.white54,
-    );
+    return const Icon(Icons.bluetooth_disabled, size: 200.0, color: Colors.white54);
   }
 
   Widget buildTitle(BuildContext context) {

@@ -15,6 +15,8 @@ not the deprecated `package:flutter/material.dart`.
 - Format: `dart format .`
 - Run: `flutter run`
 - Build Android bundle: `flutter build appbundle`
+- Upgrade Flutter/dependencies: follow the batch routine in `README.md` ("Upgrading Flutter and tooling").
+  Android SDK/NDK versions come from `flutter.*` in `android/app/build.gradle.kts`; don't hard-code them.
 - Regenerate launcher icons after changing `assets/icon/icon.png`: `dart run flutter_launcher_icons`
 - Regenerate splash/launch images after changing `assets/icon/icon.png`: `dart run flutter_native_splash:create`
   (`flutter_launcher_icons` only writes app icons; launch images are owned by `flutter_native_splash`)
@@ -86,8 +88,8 @@ inventing one. The GitHub MCP server is configured in `.vscode/mcp.json` — use
   `prefer_const*` rules are disabled, `use_key_in_widget_constructors` is off, and
   `unnecessary_breaks` is enforced. Don't re-enable them to satisfy analyzer noise.
 - **Versioning**: `pubspec.yaml` `version` uses a `major.minor.patch+YYYYMMDDNN` build number.
-- **Formatting**: Dart line length is 120 (`.vscode/settings.json`), and format-on-save is on;
-  run `dart format .` if editing outside the IDE.
+- **Formatting**: Dart line length is 120 (`formatter: page_width` in `analysis_options.yaml`, shared by the IDE and
+  CLI), and format-on-save is on; run `dart format .` if editing outside the IDE.
 
 ## CI
 
