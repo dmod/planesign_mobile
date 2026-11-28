@@ -3,19 +3,20 @@ description: A mobile app for interacting with a RaspberryPi
 
 publish_to: 'none'
 
-version: 0.3.0+2026090901
+version: 0.3.1+2026112701
 
 environment:
   sdk: ^3.12.0
-  flutter: 3.44.9
+  flutter: 3.50.1
 
 dependencies:
   flutter:
     sdk: flutter
 
-  provider: ^6.1.5
-  flutter_blue_plus: ^2.3.12
-  url_launcher: ^6.3.2
+  provider: ^6.1.5+1
+  flutter_blue_plus: ^2.3.15
+  url_launcher: ^6.3.3
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:

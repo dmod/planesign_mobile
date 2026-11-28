@@ -6,7 +6,9 @@ this app is the BLE central/client.
 
 ## Build, test, and lint
 
-Requires the Flutter SDK version pinned in `pubspec.yaml` (`flutter: 3.32.4`, Dart `^3.4.0`).
+Requires the Flutter SDK version pinned in `pubspec.yaml` (`flutter: 3.50.1`, Dart `^3.12.0`).
+Material widgets come from the standalone `material_ui` package (`import 'package:material_ui/material_ui.dart'`),
+not the deprecated `package:flutter/material.dart`.
 
 - Install deps: `flutter pub get`
 - Analyze/lint: `flutter analyze` (config in `analysis_options.yaml`)
